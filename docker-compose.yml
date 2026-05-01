@@ -1,0 +1,22 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      NODE_ENV: production
+      PORT: 3001
+      REVEALROOM_PUBLIC_BASE_URL: https://revealroom074.colmena.dev
+      REVEALROOM_RPC_URL: https://api.devnet.solana.com
+    restart: unless-stopped
+    volumes:
+      - revealroom-data:/app/data
+    networks:
+      - dokploy-network
+
+networks:
+  dokploy-network:
+    external: true
+
+volumes:
+  revealroom-data:
