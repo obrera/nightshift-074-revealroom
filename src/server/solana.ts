@@ -5,13 +5,9 @@ import {
   signatureBytes,
   verifySignature
 } from "@solana/kit";
+import { fetchAssetsByOwner, fetchMaybeCollectionV1 } from "@obrera/mpl-core-kit-lib";
 
 import type { GalleryAsset } from "../shared/contracts.js";
-
-async function loadMplCoreKitLib() {
-  // @ts-ignore vendored library is copied into the Docker build context
-  return import("../../vendor/mpl-core-kit-lib/dist/index.mjs");
-}
 
 export async function verifyWalletSignature(args: {
   walletAddress: string;
@@ -28,7 +24,6 @@ export async function fetchWalletAssets(args: {
   walletAddress: string;
 }): Promise<GalleryAsset[]> {
   const rpc = createSolanaRpc(args.rpcUrl);
-  const { fetchAssetsByOwner, fetchMaybeCollectionV1 } = await loadMplCoreKitLib();
   const assets = (await fetchAssetsByOwner(rpc, address(args.walletAddress))) as any[];
 
   let allowedCollectionAddress = args.collectionAddress;
