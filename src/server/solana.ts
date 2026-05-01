@@ -5,7 +5,11 @@ import {
   signatureBytes,
   verifySignature
 } from "@solana/kit";
-import { fetchAssetsByOwner, fetchMaybeCollectionV1 } from "@obrera/mpl-core-kit-lib";
+// @ts-ignore vendored library is copied into the Docker build context
+import {
+  fetchAssetsByOwner,
+  fetchMaybeCollectionV1
+} from "../../vendor/mpl-core-kit-lib/dist/index.mjs";
 
 import type { GalleryAsset } from "../shared/contracts.js";
 
