@@ -1,4 +1,4 @@
-.codex/
-dist/
-node_modules/
-data/
+/.codex/
+/dist/
+/node_modules/
+/data/
